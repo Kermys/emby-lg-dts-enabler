@@ -1,0 +1,17 @@
+# Build outputs
+bin/
+obj/
+*.dll
+*.pdb
+*.deps.json
+
+# Local Emby SDK reference DLLs (not redistributed)
+refs/
+
+# IDE & OS files
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
