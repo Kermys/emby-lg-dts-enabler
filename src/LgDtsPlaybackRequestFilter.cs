@@ -135,7 +135,7 @@ namespace Emby.LgDtsEnabler
             }
         }
 
-        private static bool IsTargetLgDevice(IRequest req, PluginOptions options)
+        public static bool IsTargetLgDevice(IRequest req, PluginOptions options)
         {
             if (req == null)
             {

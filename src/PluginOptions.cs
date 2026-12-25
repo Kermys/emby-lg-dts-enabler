@@ -28,6 +28,10 @@ namespace Emby.LgDtsEnabler
         [Description("Adds truehd and mlp to video DirectPlayProfiles (mkv, mp4, m4v, ts, mpegts, m2ts, mov). Recommended for eARC receivers with dts_restore_plus.")]
         public bool EnableTrueHd { get; set; } = true;
 
+        [DisplayName("Prevent LG webOS AC3 fallback on default TrueHD tracks")]
+        [Description("Works around a webOS Chromium audioTracks bug where multi-track MKVs with TrueHD + AC3 tracks switch to AC3 1s after playback starts. Hides secondary audio tracks only in IsPlayback=true responses when the first audio track is TrueHD.")]
+        public bool PreventTrueHdAc3Fallback { get; set; } = true;
+
         [DisplayName("Log DeviceProfile Diagnostics")]
         [Description("Logs BEFORE/AFTER DirectPlayProfiles and CodecProfiles to embyserver.txt for troubleshooting.")]
         public bool VerboseLogging { get; set; } = false;

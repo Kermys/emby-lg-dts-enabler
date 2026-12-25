@@ -1,6 +1,6 @@
 # LG webOS DTS & TrueHD Enabler for Emby
 
-> **Status:** Public Beta (`v1.0.0-beta`) — built and tested against Emby Server `4.10.3.0` (`netstandard2.0`, compatible with Emby 4.8–4.10+).
+> **Status:** `v1.1.0` — verified live on Emby Server `4.10.3.0` + LG OLED G5 (webOS 25) with `dts_restore_plus` and Denon AVR-X3500H over eARC (`DTS-HD MA` and `Dolby TrueHD / Atmos` Direct Play, 0% transcoding).
 
 <p align="center">
   <img src="src/thumb.png" alt="LG webOS DTS & TrueHD Enabler" width="480" />
@@ -69,6 +69,7 @@ If every LG TV on your server has `dts_restore_plus` (or native DTS/TrueHD suppo
 |---|---|---|
 | **Enable DTS / DTS-HD Direct Play** | On | Adds `dts`, `dca` to video `DirectPlayProfiles` (`mkv`, `mp4`, `m4v`, `ts`, `mpegts`, `m2ts`, `mov`) and `ts`/`mkv` `TranscodingProfiles`. |
 | **Enable Dolby TrueHD / MLP Direct Play** | On | Adds `truehd`, `mlp` to video `DirectPlayProfiles` (`mkv`, `mp4`, `m4v`, `ts`, `mpegts`, `m2ts`, `mov`). |
+| **Prevent LG webOS AC3 fallback on default TrueHD tracks** | On | Works around a webOS Chromium `video.audioTracks` bug where multi-track MKVs with TrueHD + AC3 fallback tracks switch to AC3 ~1 second after playback starts. Hides secondary audio tracks only in `IsPlayback=true` responses when the first audio track is TrueHD/MLP (all tracks remain visible on the movie details page). |
 | **Log DeviceProfile Diagnostics** | Off | Logs `BEFORE` and `AFTER` `DirectPlayProfiles` and `CodecProfiles` to `embyserver.txt` for troubleshooting. |
 
 Changes take effect **immediately** after clicking **Save** (no Emby restart needed).
